@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumo aos 5 km & Academia PPL</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Scrollbar personalizada suave */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Ocultar setas dos inputs numéricos */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* Animação suave de troca de aba */
+        .tab-panel {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Cabeçalho e Sistema de Abas -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3">
+            <!-- Linha Superior: Logo, Título e Reset -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-500 flex items-center justify-center text-white shadow-md shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Rumo aos 5 km & Academia PPL
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                            Corrida (04/01/2027 a 26/02/2027) • Musculação Push / Pull / Legs
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                    <span id="cloudStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        Conectando nuvem...
+                    </span>
+                    <button id="btnResetGeral" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Resetar Todos os Dados
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navegação por Abas -->
+            <nav class="flex items-center gap-2 mt-4 overflow-x-auto pb-1" aria-label="Abas do Dashboard">
+                <button type="button" data-tab="tab-dashboard" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all cursor-pointer bg-slate-900 text-white shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Dashboard 5 km
+                </button>
+                <button type="button" data-tab="tab-calendario" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all cursor-pointer text-slate-600 hover:bg-slate-100">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Calendário de Treinos
+                </button>
+                <button type="button" data-tab="tab-corrida" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all cursor-pointer text-slate-600 hover:bg-slate-100">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    Treinos de Corrida
+                </button>
+                <button type="button" data-tab="tab-academia" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all cursor-pointer text-slate-600 hover:bg-slate-100">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h2l1-3h12l1 3h2M6 10v4m12-4v4M4 14h2m12 0h2M8 12h8"></path>
+                    </svg>
+                    Treinos de Academia (PPL)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-grow">
+
+        <!-- ======================================================= -->
+        <!-- ABA 1: DASHBOARD 5 KM                                   -->
+        <!-- ======================================================= -->
+        <div id="tab-dashboard" class="tab-panel space-y-6">
+
+            <!-- 8 Cartões de KPIs -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- KPI 1: Total de Treinos -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total de Treinos</span>
+                        <span class="p-2 rounded-xl bg-slate-100 text-slate-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="kpiTotalTreinos" class="text-3xl font-extrabold text-slate-900 mt-3">24</p>
+                    <p class="text-xs text-slate-500 mt-1">8 semanas • 3x por semana</p>
+                </div>
+
+                <!-- KPI 2: Treinos Concluídos -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Concluídos</span>
+                        <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="kpiConcluidos" class="text-3xl font-extrabold text-emerald-600 mt-3">0</p>
+                    <p class="text-xs text-slate-500 mt-1">Treinos finalizados</p>
+                </div>
+
+                <!-- KPI 3: Treinos Pendentes -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pendentes</span>
+                        <span class="p-2 rounded-xl bg-amber-50 text-amber-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="kpiPendentes" class="text-3xl font-extrabold text-amber-600 mt-3">24</p>
+                    <p class="text-xs text-slate-500 mt-1">Faltam para a meta</p>
+                </div>
+
+                <!-- KPI 4: % de Conclusão -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">% de Conclusão</span>
+                        <span id="kpiPctTexto" class="text-sm font-extrabold text-teal-600">0%</span>
+                    </div>
+                    <div class="mt-3">
+                        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                            <div id="kpiPctBarra" class="bg-gradient-to-r from-teal-600 to-emerald-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">Progresso total do plano</p>
+                    </div>
+                </div>
+
+                <!-- KPI 5: Minutos de Corrida Concluídos -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Corrida Concluída</span>
+                        <span class="p-2 rounded-xl bg-teal-50 text-teal-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-1 mt-3">
+                        <p id="kpiMinConcluidos" class="text-3xl font-extrabold text-slate-900">0</p>
+                        <span class="text-sm font-semibold text-slate-400">min</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Minutos planejados já feitos</p>
+                </div>
+
+                <!-- KPI 6: Minutos de Corrida Planejados -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Corrida Planejada</span>
+                        <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-1 mt-3">
+                        <p id="kpiMinPlanejados" class="text-3xl font-extrabold text-slate-900">388</p>
+                        <span class="text-sm font-semibold text-slate-400">min</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Total nas 8 semanas</p>
+                </div>
+
+                <!-- KPI 7: Distância Total (km) -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Distância Total</span>
+                        <span class="p-2 rounded-xl bg-sky-50 text-sky-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-1 mt-3">
+                        <p id="kpiDistanciaTotal" class="text-3xl font-extrabold text-slate-900">0,0</p>
+                        <span class="text-sm font-semibold text-slate-400">km</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Soma da distância real</p>
+                </div>
+
+                <!-- KPI 8: Esforço Médio (RPE 1-10) -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Esforço Médio</span>
+                        <span class="p-2 rounded-xl bg-rose-50 text-rose-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-1 mt-3">
+                        <p id="kpiRpeMedio" class="text-3xl font-extrabold text-slate-900">-</p>
+                        <span class="text-sm font-semibold text-slate-400">/ 10</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Média RPE (1 a 10)</p>
+                </div>
+            </section>
+
+            <!-- Gráficos Chart.js -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="mb-4">
+                        <h2 class="text-base font-bold text-slate-900">Progresso Semanal de Treinos Concluídos</h2>
+                        <p class="text-xs text-slate-500">Meta: 3 treinos por semana (A, B e C)</p>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="chartTreinosSemana"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="mb-4">
+                        <h2 class="text-base font-bold text-slate-900">Evolução dos Minutos de Corrida por Semana</h2>
+                        <p class="text-xs text-slate-500">Planejado (linha) vs. Concluído (barras)</p>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="chartMinutosSemana"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabela de Resumo Semanal -->
+            <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/50">
+                    <h2 class="text-base font-bold text-slate-900">Resumo Semanal (Semanas 1 a 8)</h2>
+                    <p class="text-xs text-slate-500">Acompanhamento consolidado de treinos concluídos e minutos de corrida</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3 px-5">Semana</th>
+                                <th class="py-3 px-4 text-center">Treinos Concluídos / Plan.</th>
+                                <th class="py-3 px-4 text-center">Status da Semana</th>
+                                <th class="py-3 px-4 text-center">Corrida Concluída (min)</th>
+                                <th class="py-3 px-4 text-center">Corrida Planejada (min)</th>
+                                <th class="py-3 px-5 text-right">Progresso</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaResumoSemanal" class="divide-y divide-slate-100 text-sm">
+                            <!-- Gerado via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- ABA 2: CALENDÁRIO DE TREINOS (5 KM)                     -->
+        <!-- ======================================================= -->
+        <div id="tab-calendario" class="tab-panel hidden space-y-5">
+
+            <!-- Lembrete Fixo -->
+            <section class="bg-gradient-to-r from-teal-700 to-emerald-600 rounded-2xl p-4 sm:p-5 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                    <div class="p-2 bg-white/15 rounded-xl shrink-0">
+                        <svg class="w-5 h-5 text-emerald-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-100">Lembrete Obrigatório em Todos os Treinos</h2>
+                        <p class="text-sm text-white/95 mt-1">
+                            <strong>Aquecimento:</strong> 5 min caminhada leve &nbsp;•&nbsp;
+                            <strong>Volta à calma:</strong> 5 min caminhada leve + alongamento.
+                        </p>
+                    </div>
+                </div>
+                <span class="text-xs font-bold bg-white/20 px-3 py-1.5 rounded-full self-start md:self-auto whitespace-nowrap">
+                    Segundas • Quartas • Sextas
+                </span>
+            </section>
+
+            <!-- Filtros e Tabela Editável -->
+            <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-slate-50/50">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Calendário de Treinos (24 sessões)</h2>
+                        <p class="text-xs text-slate-500">Altere o status e registre seus dados. Tudo é salvo automaticamente.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-2">
+                            <label for="filtroSemana" class="text-xs font-semibold text-slate-600">Semana:</label>
+                            <select id="filtroSemana" class="text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                <option value="todas">Todas (1 a 8)</option>
+                                <option value="1">Semana 1</option>
+                                <option value="2">Semana 2</option>
+                                <option value="3">Semana 3</option>
+                                <option value="4">Semana 4</option>
+                                <option value="5">Semana 5</option>
+                                <option value="6">Semana 6</option>
+                                <option value="7">Semana 7</option>
+                                <option value="8">Semana 8</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label for="filtroStatus" class="text-xs font-semibold text-slate-600">Status:</label>
+                            <select id="filtroStatus" class="text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                <option value="todos">Todos</option>
+                                <option value="Pendente">Pendente</option>
+                                <option value="Concluído">Concluído</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[1150px]">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3 px-3 text-center w-20">Semana</th>
+                                <th class="py-3 px-2 text-center w-16">Treino</th>
+                                <th class="py-3 px-3 w-28">Data</th>
+                                <th class="py-3 px-4">Descrição (Bloco Principal)</th>
+                                <th class="py-3 px-2 text-center w-24">Corrida Plan. (min)</th>
+                                <th class="py-3 px-2 text-center w-24">Caminh. Plan. (min)</th>
+                                <th class="py-3 px-2 text-center w-24">Total Bloco (min)</th>
+                                <th class="py-3 px-3 text-center w-32">Status</th>
+                                <th class="py-3 px-2 text-center w-24">Dist. Real (km)</th>
+                                <th class="py-3 px-2 text-center w-24">Tempo Real (min)</th>
+                                <th class="py-3 px-2 text-center w-20">RPE (1-10)</th>
+                                <th class="py-3 px-4 w-52">Observações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaCalendario" class="divide-y divide-slate-100 text-sm">
+                            <!-- Gerado via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="calendarioVazio" class="hidden py-12 text-center text-slate-500 text-sm font-medium">
+                    Nenhum treino encontrado para os filtros selecionados.
+                </div>
+            </section>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- ABA: TREINOS DE CORRIDA (REGISTRO LIVRE & PACE)         -->
+        <!-- ======================================================= -->
+        <div id="tab-corrida" class="tab-panel hidden space-y-6">
+
+            <!-- 4 Contadores Anuais de Corrida -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Corridas no Ano</span>
+                        <span class="p-2 rounded-xl bg-teal-50 text-teal-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="corridaKpiQtd" class="text-3xl font-extrabold text-slate-900 mt-3">0</p>
+                    <p class="text-xs text-slate-500 mt-1">Sessões registradas</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total de KM</span>
+                        <span class="p-2 rounded-xl bg-sky-50 text-sky-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-1 mt-3">
+                        <p id="corridaKpiKm" class="text-3xl font-extrabold text-sky-600">0,0</p>
+                        <span class="text-sm font-semibold text-slate-400">km</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Quilometragem acumulada</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pace Médio</span>
+                        <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-1 mt-3">
+                        <p id="corridaKpiPaceMedio" class="text-3xl font-extrabold text-indigo-600">--:--</p>
+                        <span class="text-sm font-semibold text-slate-400">min/km</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Média ponderada do ano</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Melhor Pace</span>
+                        <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-1 mt-3">
+                        <p id="corridaKpiMelhorPace" class="text-3xl font-extrabold text-emerald-600">--:--</p>
+                        <span class="text-sm font-semibold text-slate-400">min/km</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Corrida mais rápida</p>
+                </div>
+            </section>
+
+            <!-- Formulário para Adicionar Corrida -->
+            <section class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Registrar Nova Corrida</h2>
+                        <p class="text-xs text-slate-500">Informe a quilometragem e o tempo gasto para calcular o pace automaticamente.</p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold self-start sm:self-auto">
+                        <span>Pace estimado:</span>
+                        <span id="previewPaceCorrida" class="text-sm font-extrabold">--:-- min/km</span>
+                    </div>
+                </div>
+
+                <form id="formNovaCorrida" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+                    <div class="lg:col-span-3">
+                        <label for="inputCorridaData" class="block text-xs font-bold text-slate-600 mb-1">Data</label>
+                        <input id="inputCorridaData" type="date" required class="w-full text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <label for="inputCorridaKm" class="block text-xs font-bold text-slate-600 mb-1">Distância (km)</label>
+                        <input id="inputCorridaKm" type="number" step="0.01" min="0.01" placeholder="Ex: 5.0" required class="w-full text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <label for="inputCorridaMin" class="block text-xs font-bold text-slate-600 mb-1">Tempo (min)</label>
+                        <input id="inputCorridaMin" type="number" step="1" min="0" placeholder="Ex: 30" required class="w-full text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <label for="inputCorridaSeg" class="block text-xs font-bold text-slate-600 mb-1">Seg</label>
+                        <input id="inputCorridaSeg" type="number" step="1" min="0" max="59" placeholder="00" value="0" class="w-full text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            Adicionar Corrida
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Gráficos Mensais de Corrida -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Quantidade de Corridas por Mês</h2>
+                            <p class="text-xs text-slate-500">Acompanhe sua consistência mensal ao longo do ano</p>
+                        </div>
+                        <span id="corridaMesDestaqueQtd" class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 self-start sm:self-auto">
+                            Sem registros
+                        </span>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="chartCorridasQtdMensal"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Quilômetros Corridos por Mês</h2>
+                            <p class="text-xs text-slate-500">Volume total de km percorridos em cada mês</p>
+                        </div>
+                        <span id="corridaMesDestaqueKm" class="text-xs font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 self-start sm:self-auto">
+                            Sem registros
+                        </span>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="chartCorridasKmMensal"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Histórico de Corridas Registradas -->
+            <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/50">
+                    <h2 class="text-base font-bold text-slate-900">Histórico de Corridas</h2>
+                    <p class="text-xs text-slate-500">Todas as corridas adicionadas ficam salvas automaticamente neste navegador.</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[680px]">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3 px-5">Data</th>
+                                <th class="py-3 px-4 text-center">Distância</th>
+                                <th class="py-3 px-4 text-center">Tempo</th>
+                                <th class="py-3 px-4 text-center">Pace</th>
+                                <th class="py-3 px-4 text-center w-24">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaCorridasLivres" class="divide-y divide-slate-100 text-sm">
+                            <!-- Gerado via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="corridasLivresVazio" class="py-10 text-center text-slate-400 text-sm italic">
+                    Nenhuma corrida registrada ainda. Use o formulário acima para adicionar sua primeira corrida!
+                </div>
+            </section>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- ABA 3: TREINOS DE ACADEMIA (PPL)                        -->
+        <!-- ======================================================= -->
+        <div id="tab-academia" class="tab-panel hidden space-y-6">
+
+            <!-- Cartões de Resumo PPL -->
+            <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total de Exercícios</span>
+                    <p id="pplTotalExercicios" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">34</p>
+                    <p class="text-xs text-slate-500 mt-1">Ficha completa PPL</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Séries Planejadas</span>
+                    <p id="pplSeriesPlanejadas" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-2">102</p>
+                    <p class="text-xs text-slate-500 mt-1">3 séries por exercício</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Divisões</span>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">5</p>
+                    <p class="text-xs text-slate-500 mt-1">Push 1/2 • Pull 1/2 • Legs</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Soma Geral de Reps</span>
+                    <p id="pplSomaReps" class="text-2xl sm:text-3xl font-extrabold text-teal-600 mt-2">907</p>
+                    <p class="text-xs text-slate-500 mt-1">Atualizada ao editar</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm col-span-2 lg:col-span-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Concluídos</span>
+                        <div class="flex items-baseline gap-1.5 mt-2">
+                            <p id="pplConcluidos" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0</p>
+                            <span class="text-sm font-semibold text-slate-400">/ 34</span>
+                        </div>
+                    </div>
+                    <button id="btnResetCheckinPPL" type="button" class="mt-2 w-full text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg py-1.5 px-2 transition-colors cursor-pointer">
+                        Resetar check-in
+                    </button>
+                </div>
+            </section>
+
+            <!-- Check-in de Presença na Academia -->
+            <section class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 rounded-xl bg-teal-50 text-teal-600 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Check-in de Presença na Academia</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Marque os dias em que você treinou para acompanhar sua frequência mensal.</p>
+                            <div class="flex flex-wrap items-center gap-4 mt-3">
+                                <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Total de Dias</span>
+                                    <span id="pplTotalDiasCheckin" class="text-2xl font-extrabold text-teal-600">0</span>
+                                </div>
+                                <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Neste Mês</span>
+                                    <span id="pplDiasMesAtual" class="text-2xl font-extrabold text-indigo-600">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button id="btnCheckinHoje" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span id="btnCheckinHojeTexto">Fazer Check-in Hoje</span>
+                        </button>
+
+                        <div class="flex items-center gap-2 bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                            <input id="inputDataCheckin" type="date" class="text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <button id="btnAdicionarDataCheckin" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 bg-slate-200 hover:bg-slate-300 transition-colors cursor-pointer whitespace-nowrap">
+                                + Data
+                            </button>
+                        </div>
+
+                        <button id="btnDesfazerCheckin" type="button" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer hidden">
+                            Desfazer último
+                        </button>
+                    </div>
+                </div>
+                <div id="listaUltimosCheckins" class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <!-- Últimos check-ins via JS -->
+                </div>
+            </section>
+
+            <!-- Filtro por Divisão e Tabela Editável PPL -->
+            <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-slate-50/50">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Ficha de Academia • PPL</h2>
+                        <p class="text-xs text-slate-500">Edite pesos e repetições conforme evolui. O total de reps é calculado automaticamente.</p>
+                    </div>
+
+                    <!-- Botões de Filtro por Divisão -->
+                    <div class="flex flex-wrap items-center gap-2" id="filtrosDivisaoPPL">
+                        <button type="button" data-divisao="Todos" class="ppl-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-slate-900 text-white shadow-sm">
+                            Todos
+                        </button>
+                        <button type="button" data-divisao="Push 1" class="ppl-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200">
+                            Push 1
+                        </button>
+                        <button type="button" data-divisao="Pull 1" class="ppl-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-violet-50 text-violet-700 hover:bg-violet-100 border border-violet-200">
+                            Pull 1
+                        </button>
+                        <button type="button" data-divisao="Legs" class="ppl-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200">
+                            Legs
+                        </button>
+                        <button type="button" data-divisao="Push 2" class="ppl-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200">
+                            Push 2
+                        </button>
+                        <button type="button" data-divisao="Pull 2" class="ppl-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
+                            Pull 2
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[820px]">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3.5 px-4 text-center w-20">Status</th>
+                                <th class="py-3.5 px-3 w-28">Divisão</th>
+                                <th class="py-3.5 px-4">Exercício</th>
+                                <th class="py-3.5 px-3 text-center w-28">Série</th>
+                                <th class="py-3.5 px-3 text-center w-32">Peso</th>
+                                <th class="py-3.5 px-2 text-center w-20">REP 1</th>
+                                <th class="py-3.5 px-2 text-center w-20">REP 2</th>
+                                <th class="py-3.5 px-2 text-center w-20">REP 3</th>
+                                <th class="py-3.5 px-4 text-center w-28">Total de Reps</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaAcademia" class="divide-y divide-slate-100 text-sm">
+                            <!-- Gerado via JS -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-slate-50 border-t-2 border-slate-200 font-bold text-slate-800 text-sm">
+                                <td colspan="8" class="py-3 px-4 text-right">Total de Repetições (exibidas):</td>
+                                <td id="pplTotalRepsFiltro" class="py-3 px-4 text-center text-teal-700 font-extrabold">907</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Gráfico Mensal de Frequência na Academia -->
+            <section class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Frequência Mensal na Academia</h2>
+                        <p class="text-xs text-slate-500">Acompanhe em quais meses você mais compareceu aos treinos</p>
+                    </div>
+                    <span id="pplMesDestaque" class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 self-start sm:self-auto">
+                        Sem check-ins ainda
+                    </span>
+                </div>
+                <div class="relative h-72 w-full">
+                    <canvas id="chartFrequenciaMensal"></canvas>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-slate-200 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-xs text-slate-500">
+            Rumo aos 5 km & Academia PPL • Todas as alterações são salvas automaticamente na <strong>nuvem</strong>.
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmação para Resetar Todos os Dados -->
+    <div id="modalReset" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="p-2.5 bg-rose-100 text-rose-600 rounded-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Resetar todos os dados?</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                Isso apagará todas as suas marcações, distâncias, tempos, notas RPE, observações da corrida e também as alterações de carga/repetições e check-ins da academia.
+            </p>
+            <div class="flex items-center justify-end gap-3">
+                <button id="btnCancelarReset" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer">
+                    Cancelar
+                </button>
+                <button id="btnConfirmarReset" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition-colors cursor-pointer">
+                    Sim, Resetar Tudo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY_CORRIDA = 'rumo_5km_corrida_v2';
+        const STORAGE_KEY_CORRIDAS_LIVRES = 'rumo_5km_corridas_livres_v1';
+        const STORAGE_KEY_ACADEMIA = 'rumo_5km_academia_ppl_v2';
+        const STORAGE_KEY_CHECKINS_ACADEMIA = 'rumo_5km_academia_checkins_v1';
+
+        // Dados exatos dos 24 treinos de corrida (início 04/01/2027)
+        const CORRIDA_INICIAL = [
+            // Semana 1
+            { id: 1, semana: 1, treino: 'A', data: '04/01/2027', descricao: '6x: 1 min corrida / 2 min caminhada', minCorrida: 6, minCaminhada: 12 },
+            { id: 2, semana: 1, treino: 'B', data: '06/01/2027', descricao: '6x: 1 min corrida / 2 min caminhada', minCorrida: 6, minCaminhada: 12 },
+            { id: 3, semana: 1, treino: 'C', data: '08/01/2027', descricao: '7x: 1 min corrida / 2 min caminhada', minCorrida: 7, minCaminhada: 14 },
+            // Semana 2
+            { id: 4, semana: 2, treino: 'A', data: '11/01/2027', descricao: '6x: 1m30s corrida / 2 min caminhada', minCorrida: 9, minCaminhada: 12 },
+            { id: 5, semana: 2, treino: 'B', data: '13/01/2027', descricao: '6x: 2 min corrida / 2 min caminhada', minCorrida: 12, minCaminhada: 12 },
+            { id: 6, semana: 2, treino: 'C', data: '15/01/2027', descricao: '5x: 2 min corrida / 1m30s caminhada', minCorrida: 10, minCaminhada: 7.5 },
+            // Semana 3
+            { id: 7, semana: 3, treino: 'A', data: '18/01/2027', descricao: '4x: 3 min corrida / 2 min caminhada', minCorrida: 12, minCaminhada: 8 },
+            { id: 8, semana: 3, treino: 'B', data: '20/01/2027', descricao: '2x: 1m30s cor. / 1m30s cam. + 3 min cor. / 3 min cam.', minCorrida: 9, minCaminhada: 9 },
+            { id: 9, semana: 3, treino: 'C', data: '22/01/2027', descricao: '4x: 4 min corrida / 2 min caminhada', minCorrida: 16, minCaminhada: 8 },
+            // Semana 4
+            { id: 10, semana: 4, treino: 'A', data: '25/01/2027', descricao: '3x: 5 min corrida / 2m30s caminhada', minCorrida: 15, minCaminhada: 7.5 },
+            { id: 11, semana: 4, treino: 'B', data: '27/01/2027', descricao: '1x: 3 min cor. / 2 min cam. + 2x: 6 min cor. / 2 min cam.', minCorrida: 15, minCaminhada: 6 },
+            { id: 12, semana: 4, treino: 'C', data: '29/01/2027', descricao: '3x: 6 min corrida / 2 min caminhada', minCorrida: 18, minCaminhada: 6 },
+            // Semana 5
+            { id: 13, semana: 5, treino: 'A', data: '01/02/2027', descricao: '3x: 8 min corrida / 2m30s caminhada', minCorrida: 24, minCaminhada: 7.5 },
+            { id: 14, semana: 5, treino: 'B', data: '03/02/2027', descricao: '2x: 10 min corrida / 3 min caminhada', minCorrida: 20, minCaminhada: 6 },
+            { id: 15, semana: 5, treino: 'C', data: '05/02/2027', descricao: '1x: 15 min corrida contínua', minCorrida: 15, minCaminhada: 0 },
+            // Semana 6
+            { id: 16, semana: 6, treino: 'A', data: '08/02/2027', descricao: '2x: 12 min corrida / 2m30s caminhada', minCorrida: 24, minCaminhada: 5 },
+            { id: 17, semana: 6, treino: 'B', data: '10/02/2027', descricao: '1x: 18 min corrida contínua', minCorrida: 18, minCaminhada: 0 },
+            { id: 18, semana: 6, treino: 'C', data: '12/02/2027', descricao: '1x: 20 min corrida contínua', minCorrida: 20, minCaminhada: 0 },
+            // Semana 7
+            { id: 19, semana: 7, treino: 'A', data: '15/02/2027', descricao: '1x: 22 min corrida contínua', minCorrida: 22, minCaminhada: 0 },
+            { id: 20, semana: 7, treino: 'B', data: '17/02/2027', descricao: '1x: 25 min corrida contínua', minCorrida: 25, minCaminhada: 0 },
+            { id: 21, semana: 7, treino: 'C', data: '19/02/2027', descricao: '1x: 28 min corrida contínua', minCorrida: 28, minCaminhada: 0 },
+            // Semana 8
+            { id: 22, semana: 8, treino: 'A', data: '22/02/2027', descricao: '1x: 25 min corrida contínua', minCorrida: 25, minCaminhada: 0 },
+            { id: 23, semana: 8, treino: 'B', data: '24/02/2027', descricao: '1x: 20 min corrida leve / descanso ativo', minCorrida: 20, minCaminhada: 0 },
+            { id: 24, semana: 8, treino: 'C', data: '26/02/2027', descricao: 'Desafio Final: 5 km sem pausas', minCorrida: 35, minCaminhada: 0 }
+        ];
+
+        // Dados exatos dos 34 exercícios de academia PPL
+        const ACADEMIA_INICIAL = [
+            // Push 1 (7 exercícios)
+            { id: 1, divisao: 'Push 1', exercicio: 'Crucifixo', serie: '3x(8-10)', peso: '9 Pinos', rep1: 9, rep2: 8, rep3: 7 },
+            { id: 2, divisao: 'Push 1', exercicio: 'Supino Inclinado', serie: '3x(8-10)', peso: '22 Kg', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 3, divisao: 'Push 1', exercicio: 'Cross', serie: '3x(8-10)', peso: '3 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 4, divisao: 'Push 1', exercicio: 'Desenvolvimento Halter', serie: '3x(8-10)', peso: '18 Kg', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 5, divisao: 'Push 1', exercicio: 'Elevação Lateral', serie: '3x(8-10)', peso: '12 Kg', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 6, divisao: 'Push 1', exercicio: 'Triceps Corda', serie: '3x(8-10)', peso: '7 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 7, divisao: 'Push 1', exercicio: 'Triceps Frances', serie: '3x(8-10)', peso: '7 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            // Pull 1 (6 exercícios)
+            { id: 8, divisao: 'Pull 1', exercicio: 'Puxada Frontal Aberta', serie: '3x(8-10)', peso: '10 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 9, divisao: 'Pull 1', exercicio: 'Remada Baixa Fechada', serie: '3x(8-10)', peso: '11 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 10, divisao: 'Pull 1', exercicio: 'Remada Máquina Aberta', serie: '3x(8-10)', peso: '35 Kg', rep1: 9, rep2: 8, rep3: 7 },
+            { id: 11, divisao: 'Pull 1', exercicio: 'Rosca 45', serie: '3x(8-10)', peso: '16 Kg', rep1: 9, rep2: 8, rep3: 7 },
+            { id: 12, divisao: 'Pull 1', exercicio: 'Rosca Scott', serie: '3x(8-10)', peso: '14 Kg', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 13, divisao: 'Pull 1', exercicio: 'Flexão Punho', serie: '3x(8-10)', peso: '7 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            // Legs (7 exercícios)
+            { id: 14, divisao: 'Legs', exercicio: 'Extensora Unilateral', serie: '3x(8-10)', peso: '8 Pinos', rep1: 9, rep2: 8, rep3: 7 },
+            { id: 15, divisao: 'Legs', exercicio: 'Leg Press 45°', serie: '3x(8-10)', peso: '180 Kg', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 16, divisao: 'Legs', exercicio: 'Agachamento Hack', serie: '3x(8-10)', peso: '35 Kg', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 17, divisao: 'Legs', exercicio: 'Panturrilha', serie: '3x(8-10)', peso: '120 Kg', rep1: 12, rep2: 11, rep3: 10 },
+            { id: 18, divisao: 'Legs', exercicio: 'Flexora Deitado', serie: '3x(8-10)', peso: '9 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 19, divisao: 'Legs', exercicio: 'Stiff Smith', serie: '3x(8-10)', peso: '20 Kg', rep1: 10, rep2: 9, rep3: 10 },
+            { id: 20, divisao: 'Legs', exercicio: 'Cadeira Adutora', serie: '3x(8-10)', peso: '5 Pinos', rep1: 10, rep2: 10, rep3: 9 },
+            // Push 2 (7 exercícios)
+            { id: 21, divisao: 'Push 2', exercicio: 'Crucifixo', serie: '3x(8-10)', peso: '9 Pinos', rep1: 9, rep2: 8, rep3: 7 },
+            { id: 22, divisao: 'Push 2', exercicio: 'Supino Reto Máquina', serie: '3x(8-10)', peso: '20 Kg', rep1: 10, rep2: 9, rep3: 7 },
+            { id: 23, divisao: 'Push 2', exercicio: 'Cross', serie: '3x(8-10)', peso: '3 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 24, divisao: 'Push 2', exercicio: 'Elevação Lateral Polia', serie: '3x(8-10)', peso: '2 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 25, divisao: 'Push 2', exercicio: 'Elevação Frontal Halter', serie: '3x(8-10)', peso: '12 Kg', rep1: 9, rep2: 8, rep3: 7 },
+            { id: 26, divisao: 'Push 2', exercicio: 'Triceps Unilateral', serie: '3x(8-10)', peso: '2,5 Pinos', rep1: 10, rep2: 10, rep3: 10 },
+            { id: 27, divisao: 'Push 2', exercicio: 'Triceps Frances', serie: '3x(8-10)', peso: '7 Pinos', rep1: 9, rep2: 8, rep3: 8 },
+            // Pull 2 (7 exercícios)
+            { id: 28, divisao: 'Pull 2', exercicio: 'Puxada Frontal Triangulo', serie: '3x(8-10)', peso: '10 Pinos', rep1: 9, rep2: 8, rep3: 7 },
+            { id: 29, divisao: 'Pull 2', exercicio: 'Remada Máquina Aberta', serie: '3x(8-10)', peso: '35 Kg', rep1: 9, rep2: 8, rep3: 7 },
+            { id: 30, divisao: 'Pull 2', exercicio: 'Pull Down Polia', serie: '3x(8-10)', peso: '9 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 31, divisao: 'Pull 2', exercicio: 'Crucifixo Invertido', serie: '3x(8-10)', peso: '5 Pinos', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 32, divisao: 'Pull 2', exercicio: 'Rosca Scott', serie: '3x(8-10)', peso: '16 Kg', rep1: 10, rep2: 9, rep3: 8 },
+            { id: 33, divisao: 'Pull 2', exercicio: 'Rosca Martelo', serie: '3x(8-10)', peso: '18 Kg', rep1: 10, rep2: 10, rep3: 9 },
+            { id: 34, divisao: 'Pull 2', exercicio: 'Flexão Punho', serie: '3x(8-10)', peso: '7 Pinos', rep1: 10, rep2: 10, rep3: 8 }
+        ];
+
+        // Cores dos badges por divisão
+        const BADGE_DIVISAO = {
+            'Push 1': 'bg-sky-100 text-sky-800 border-sky-200',
+            'Pull 1': 'bg-violet-100 text-violet-800 border-violet-200',
+            'Legs':   'bg-amber-100 text-amber-800 border-amber-200',
+            'Push 2': 'bg-teal-100 text-teal-800 border-teal-200',
+            'Pull 2': 'bg-rose-100 text-rose-800 border-rose-200'
+        };
+
+        // Estado de sincronização em nuvem (preenchido pelo módulo Firebase)
+        let cloudApi = {
+            ready: false,
+            saveDoc: async () => {},
+            clearAll: async () => {}
+        };
+
+        // Estado global
+        let treinosCorrida = [];
+        let corridasLivres = [];
+        let treinosAcademia = [];
+        let checkinsAcademia = [];
+        let divisaoAtivaPPL = 'Todos';
+        let chartTreinos = null;
+        let chartMinutos = null;
+        let chartCorridasQtdMensal = null;
+        let chartCorridasKmMensal = null;
+        let chartFrequenciaMensal = null;
+
+        // ============================================================
+        // PERSISTÊNCIA (LOCALSTORAGE)
+        // ============================================================
+        function carregarDados() {
+            // Corrida
+            try {
+                const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY_CORRIDA) || '{}');
+                treinosCorrida = CORRIDA_INICIAL.map(item => {
+                    const extra = salvo[item.id] || {};
+                    return {
+                        ...item,
+                        status: extra.status || 'Pendente',
+                        distanciaReal: extra.distanciaReal ?? '',
+                        tempoReal: extra.tempoReal ?? '',
+                        rpe: extra.rpe ?? '',
+                        observacoes: extra.observacoes ?? ''
+                    };
+                });
+            } catch {
+                treinosCorrida = CORRIDA_INICIAL.map(item => ({
+                    ...item, status: 'Pendente', distanciaReal: '', tempoReal: '', rpe: '', observacoes: ''
+                }));
+            }
+
+            // Academia PPL
+            try {
+                const salvoPPL = JSON.parse(localStorage.getItem(STORAGE_KEY_ACADEMIA) || '{}');
+                treinosAcademia = ACADEMIA_INICIAL.map(item => {
+                    const extra = salvoPPL[item.id] || {};
+                    return {
+                        ...item,
+                        concluido: Boolean(extra.concluido),
+                        peso: extra.peso ?? item.peso,
+                        rep1: extra.rep1 !== undefined ? Number(extra.rep1) : item.rep1,
+                        rep2: extra.rep2 !== undefined ? Number(extra.rep2) : item.rep2,
+                        rep3: extra.rep3 !== undefined ? Number(extra.rep3) : item.rep3
+                    };
+                });
+            } catch {
+                treinosAcademia = ACADEMIA_INICIAL.map(item => ({ ...item, concluido: false }));
+            }
+
+            // Check-ins de presença na academia
+            try {
+                const salvoCheckins = JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKINS_ACADEMIA) || '[]');
+                checkinsAcademia = Array.isArray(salvoCheckins) ? salvoCheckins.filter(d => typeof d === 'string').sort() : [];
+            } catch {
+                checkinsAcademia = [];
+            }
+
+            // Corridas livres (Aba Treinos de Corrida)
+            try {
+                const salvoLivres = JSON.parse(localStorage.getItem(STORAGE_KEY_CORRIDAS_LIVRES) || '[]');
+                corridasLivres = Array.isArray(salvoLivres) ? salvoLivres : [];
+            } catch {
+                corridasLivres = [];
+            }
+        }
+
+        function salvarCorrida() {
+            const mapa = {};
+            treinosCorrida.forEach(t => {
+                mapa[t.id] = {
+                    status: t.status,
+                    distanciaReal: t.distanciaReal,
+                    tempoReal: t.tempoReal,
+                    rpe: t.rpe,
+                    observacoes: t.observacoes
+                };
+            });
+            try { localStorage.setItem(STORAGE_KEY_CORRIDA, JSON.stringify(mapa)); } catch (e) { console.error(e); }
+            if (cloudApi.ready) cloudApi.saveDoc('corrida_plano', { dados: mapa });
+        }
+
+        function salvarAcademia() {
+            const mapa = {};
+            treinosAcademia.forEach(e => {
+                mapa[e.id] = {
+                    concluido: e.concluido,
+                    peso: e.peso,
+                    rep1: e.rep1,
+                    rep2: e.rep2,
+                    rep3: e.rep3
+                };
+            });
+            try { localStorage.setItem(STORAGE_KEY_ACADEMIA, JSON.stringify(mapa)); } catch (err) { console.error(err); }
+            if (cloudApi.ready) cloudApi.saveDoc('academia_ppl', { dados: mapa });
+        }
+
+        function salvarCheckinsAcademia() {
+            try { localStorage.setItem(STORAGE_KEY_CHECKINS_ACADEMIA, JSON.stringify(checkinsAcademia)); } catch (err) { console.error(err); }
+            if (cloudApi.ready) cloudApi.saveDoc('academia_checkins', { datas: checkinsAcademia });
+        }
+
+        function salvarCorridasLivres() {
+            try { localStorage.setItem(STORAGE_KEY_CORRIDAS_LIVRES, JSON.stringify(corridasLivres)); } catch (err) { console.error(err); }
+            if (cloudApi.ready) cloudApi.saveDoc('corridas_livres', { lista: corridasLivres });
+        }
+
+        function salvarAcademia() {
+            try {
+                const mapa = {};
+                treinosAcademia.forEach(e => {
+                    mapa[e.id] = {
+                        concluido: e.concluido,
+                        peso: e.peso,
+                        rep1: e.rep1,
+                        rep2: e.rep2,
+                        rep3: e.rep3
+                    };
+                });
+                localStorage.setItem(STORAGE_KEY_ACADEMIA, JSON.stringify(mapa));
+            } catch (err) { console.error(err); }
+        }
+
+        function salvarCheckinsAcademia() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CHECKINS_ACADEMIA, JSON.stringify(checkinsAcademia));
+            } catch (err) { console.error(err); }
+        }
+
+        function salvarCorridasLivres() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CORRIDAS_LIVRES, JSON.stringify(corridasLivres));
+            } catch (err) { console.error(err); }
+        }
+
+        // ============================================================
+        // ABA 1: DASHBOARD 5 KM
+        // ============================================================
+        function atualizarDashboardCorrida() {
+            const total = treinosCorrida.length;
+            const concluidos = treinosCorrida.filter(t => t.status === 'Concluído').length;
+            const pendentes = total - concluidos;
+            const pct = Math.round((concluidos / total) * 100);
+
+            const minPlanejados = treinosCorrida.reduce((acc, t) => acc + t.minCorrida, 0);
+            const minConcluidos = treinosCorrida
+                .filter(t => t.status === 'Concluído')
+                .reduce((acc, t) => acc + t.minCorrida, 0);
+
+            const distanciaTotal = treinosCorrida.reduce((acc, t) => {
+                const v = parseFloat(String(t.distanciaReal).replace(',', '.'));
+                return acc + (isNaN(v) ? 0 : v);
+            }, 0);
+
+            const rpes = treinosCorrida
+                .map(t => parseFloat(t.rpe))
+                .filter(v => !isNaN(v) && v >= 1 && v <= 10);
+            const rpeMedio = rpes.length ? (rpes.reduce((a, b) => a + b, 0) / rpes.length).toFixed(1).replace('.', ',') : '-';
+
+            document.getElementById('kpiTotalTreinos').textContent = total;
+            document.getElementById('kpiConcluidos').textContent = concluidos;
+            document.getElementById('kpiPendentes').textContent = pendentes;
+            document.getElementById('kpiPctTexto').textContent = `${pct}%`;
+            document.getElementById('kpiPctBarra').style.width = `${pct}%`;
+            document.getElementById('kpiMinConcluidos').textContent = minConcluidos;
+            document.getElementById('kpiMinPlanejados').textContent = minPlanejados;
+            document.getElementById('kpiDistanciaTotal').textContent = distanciaTotal.toFixed(1).replace('.', ',');
+            document.getElementById('kpiRpeMedio').textContent = rpeMedio;
+
+            atualizarGraficos();
+            renderizarResumoSemanal();
+        }
+
+        function atualizarGraficos() {
+            const labels = ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6', 'Sem 7', 'Sem 8'];
+            const concluidosSemana = [];
+            const minPlanSemana = [];
+            const minConcSemana = [];
+
+            for (let s = 1; s <= 8; s++) {
+                const itens = treinosCorrida.filter(t => t.semana === s);
+                concluidosSemana.push(itens.filter(t => t.status === 'Concluído').length);
+                minPlanSemana.push(itens.reduce((a, t) => a + t.minCorrida, 0));
+                minConcSemana.push(itens.filter(t => t.status === 'Concluído').reduce((a, t) => a + t.minCorrida, 0));
+            }
+
+            // Gráfico 1: Barras de Treinos Concluídos
+            const ctx1 = document.getElementById('chartTreinosSemana').getContext('2d');
+            if (chartTreinos) {
+                chartTreinos.data.datasets[0].data = concluidosSemana;
+                chartTreinos.update();
+            } else {
+                chartTreinos = new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: 'Treinos Concluídos',
+                            data: concluidosSemana,
+                            backgroundColor: '#0d9488',
+                            hoverBackgroundColor: '#0f766e',
+                            borderRadius: 8,
+                            maxBarThickness: 38
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { label: ctx => `${ctx.raw} de 3 treinos concluídos` } }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, max: 3, ticks: { stepSize: 1, color: '#64748b' }, grid: { color: '#f1f5f9' } },
+                            x: { ticks: { color: '#475569', font: { weight: '600' } }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 2: Combinado Barra + Linha
+            const ctx2 = document.getElementById('chartMinutosSemana').getContext('2d');
+            if (chartMinutos) {
+                chartMinutos.data.datasets[0].data = minPlanSemana;
+                chartMinutos.data.datasets[1].data = minConcSemana;
+                chartMinutos.update();
+            } else {
+                chartMinutos = new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                        labels,
+                        datasets: [
+                            {
+                                type: 'line',
+                                label: 'Planejado (min)',
+                                data: minPlanSemana,
+                                borderColor: '#334155',
+                                backgroundColor: '#334155',
+                                borderWidth: 2.5,
+                                pointRadius: 4,
+                                tension: 0.3,
+                                fill: false
+                            },
+                            {
+                                type: 'bar',
+                                label: 'Concluído (min)',
+                                data: minConcSemana,
+                                backgroundColor: '#10b981',
+                                hoverBackgroundColor: '#059669',
+                                borderRadius: 8,
+                                maxBarThickness: 36
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, color: '#475569' } }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { color: '#64748b' }, grid: { color: '#f1f5f9' } },
+                            x: { ticks: { color: '#475569', font: { weight: '600' } }, grid: { display: false } }
+                        }
+                    }
+                });
+            }
+        }
+
+        function renderizarResumoSemanal() {
+            const tbody = document.getElementById('tabelaResumoSemanal');
+            tbody.innerHTML = '';
+
+            for (let s = 1; s <= 8; s++) {
+                const itens = treinosCorrida.filter(t => t.semana === s);
+                const conc = itens.filter(t => t.status === 'Concluído').length;
+                const minPlan = itens.reduce((a, t) => a + t.minCorrida, 0);
+                const minConc = itens.filter(t => t.status === 'Concluído').reduce((a, t) => a + t.minCorrida, 0);
+                const pct = Math.round((conc / itens.length) * 100);
+
+                const badge = conc === 3
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Concluída</span>'
+                    : conc > 0
+                        ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-700">Em andamento</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Pendente</span>';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3 px-5 font-bold text-slate-800">Semana ${s}</td>
+                    <td class="py-3 px-4 text-center font-semibold text-slate-700">${conc} / ${itens.length}</td>
+                    <td class="py-3 px-4 text-center">${badge}</td>
+                    <td class="py-3 px-4 text-center font-semibold text-emerald-600">${minConc} min</td>
+                    <td class="py-3 px-4 text-center text-slate-600">${minPlan} min</td>
+                    <td class="py-3 px-5 text-right">
+                        <div class="inline-flex items-center gap-2 justify-end w-32">
+                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                                <div class="bg-teal-600 h-2 rounded-full transition-all" style="width:${pct}%"></div>
+                            </div>
+                            <span class="text-xs font-bold text-slate-600 w-9 text-right">${pct}%</span>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        // ============================================================
+        // ABA 2: CALENDÁRIO DE TREINOS
+        // ============================================================
+        function renderizarCalendario() {
+            const tbody = document.getElementById('tabelaCalendario');
+            const vazio = document.getElementById('calendarioVazio');
+            const fSemana = document.getElementById('filtroSemana').value;
+            const fStatus = document.getElementById('filtroStatus').value;
+
+            const filtrados = treinosCorrida.filter(t => {
+                const okSem = fSemana === 'todas' || String(t.semana) === fSemana;
+                const okSt = fStatus === 'todos' || t.status === fStatus;
+                return okSem && okSt;
+            });
+
+            tbody.innerHTML = '';
+            if (filtrados.length === 0) {
+                vazio.classList.remove('hidden');
+                return;
+            }
+            vazio.classList.add('hidden');
+
+            filtrados.forEach(t => {
+                const isConc = t.status === 'Concluído';
+                const totalBloco = t.minCorrida + t.minCaminhada;
+                const isDesafio = t.id === 24;
+
+                const tr = document.createElement('tr');
+                tr.className = isConc ? 'bg-emerald-50/40 hover:bg-emerald-50/70 transition-colors' : 'hover:bg-slate-50 transition-colors';
+
+                tr.innerHTML = `
+                    <td class="py-3 px-3 text-center font-bold text-slate-700">${t.semana}</td>
+                    <td class="py-3 px-2 text-center">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-extrabold ${isDesafio ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                            ${t.treino}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 text-slate-600 font-medium whitespace-nowrap">${t.data}</td>
+                    <td class="py-3 px-4 ${isConc ? 'line-through text-slate-400' : isDesafio ? 'font-bold text-teal-700' : 'font-medium text-slate-800'}">
+                        ${t.descricao}
+                    </td>
+                    <td class="py-3 px-2 text-center font-semibold text-teal-700">${t.minCorrida}</td>
+                    <td class="py-3 px-2 text-center text-slate-600">${t.minCaminhada}</td>
+                    <td class="py-3 px-2 text-center font-semibold text-slate-800">${totalBloco}</td>
+                    <td class="py-3 px-3 text-center">
+                        <select onchange="atualizarCorrida(${t.id}, 'status', this.value)"
+                            class="text-xs font-bold rounded-lg px-2 py-1.5 border cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500 ${isConc ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}">
+                            <option value="Pendente" ${!isConc ? 'selected' : ''}>Pendente</option>
+                            <option value="Concluído" ${isConc ? 'selected' : ''}>Concluído</option>
+                        </select>
+                    </td>
+                    <td class="py-3 px-2">
+                        <input type="number" step="0.1" min="0" placeholder="0.0" value="${t.distanciaReal}"
+                            oninput="atualizarCorrida(${t.id}, 'distanciaReal', this.value)"
+                            class="w-full text-center text-sm px-2 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </td>
+                    <td class="py-3 px-2">
+                        <input type="number" step="1" min="0" placeholder="0" value="${t.tempoReal}"
+                            oninput="atualizarCorrida(${t.id}, 'tempoReal', this.value)"
+                            class="w-full text-center text-sm px-2 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </td>
+                    <td class="py-3 px-2">
+                        <input type="number" step="1" min="1" max="10" placeholder="-" value="${t.rpe}"
+                            oninput="atualizarCorrida(${t.id}, 'rpe', this.value)"
+                            class="w-full text-center text-sm px-2 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </td>
+                    <td class="py-3 px-4">
+                        <input type="text" placeholder="Notas do treino..." value="${String(t.observacoes).replace(/"/g, '&quot;')}"
+                            oninput="atualizarCorrida(${t.id}, 'observacoes', this.value)"
+                            class="w-full text-sm px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function atualizarCorrida(id, campo, valor) {
+            const idx = treinosCorrida.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            treinosCorrida[idx][campo] = valor;
+            salvarCorrida();
+            atualizarDashboardCorrida();
+            if (campo === 'status') {
+                renderizarCalendario();
+            }
+        }
+
+        // ============================================================
+        // ABA: TREINOS DE CORRIDA (REGISTRO LIVRE & PACE)
+        // ============================================================
+        function formatarPace(segundosPorKm) {
+            if (!segundosPorKm || !isFinite(segundosPorKm) || segundosPorKm <= 0) return '--:--';
+            const min = Math.floor(segundosPorKm / 60);
+            const seg = Math.round(segundosPorKm % 60);
+            if (seg === 60) {
+                return `${min + 1}:00`;
+            }
+            return `${min}:${String(seg).padStart(2, '0')}`;
+        }
+
+        function formatarTempoCorrida(totalSegundos) {
+            const h = Math.floor(totalSegundos / 3600);
+            const m = Math.floor((totalSegundos % 3600) / 60);
+            const s = Math.round(totalSegundos % 60);
+            if (h > 0) {
+                return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function atualizarPreviewPace() {
+            const km = parseFloat(String(document.getElementById('inputCorridaKm').value).replace(',', '.'));
+            const min = parseInt(document.getElementById('inputCorridaMin').value, 10) || 0;
+            const seg = parseInt(document.getElementById('inputCorridaSeg').value, 10) || 0;
+            const totalSeg = (min * 60) + seg;
+            const el = document.getElementById('previewPaceCorrida');
+            if (!el) return;
+            if (km > 0 && totalSeg > 0) {
+                el.textContent = `${formatarPace(totalSeg / km)} min/km`;
+            } else {
+                el.textContent = '--:-- min/km';
+            }
+        }
+
+        function atualizarTreinosCorridaLivre() {
+            const anoAtual = new Date().getFullYear();
+            const doAno = corridasLivres.filter(c => String(c.data).startsWith(String(anoAtual)));
+
+            const totalQtd = doAno.length;
+            const totalKm = doAno.reduce((acc, c) => acc + (Number(c.km) || 0), 0);
+            const totalSeg = doAno.reduce((acc, c) => acc + (Number(c.totalSegundos) || 0), 0);
+            const paceMedioSeg = totalKm > 0 ? totalSeg / totalKm : 0;
+
+            let melhorPaceSeg = null;
+            doAno.forEach(c => {
+                if (c.km > 0 && c.totalSegundos > 0) {
+                    const p = c.totalSegundos / c.km;
+                    if (melhorPaceSeg === null || p < melhorPaceSeg) {
+                        melhorPaceSeg = p;
+                    }
+                }
+            });
+
+            document.getElementById('corridaKpiQtd').textContent = totalQtd;
+            document.getElementById('corridaKpiKm').textContent = totalKm.toFixed(1).replace('.', ',');
+            document.getElementById('corridaKpiPaceMedio').textContent = totalKm > 0 ? formatarPace(paceMedioSeg) : '--:--';
+            document.getElementById('corridaKpiMelhorPace').textContent = melhorPaceSeg !== null ? formatarPace(melhorPaceSeg) : '--:--';
+
+            renderizarTabelaCorridasLivres();
+            atualizarGraficosCorridaLivre();
+        }
+
+        function renderizarTabelaCorridasLivres() {
+            const tbody = document.getElementById('tabelaCorridasLivres');
+            const vazio = document.getElementById('corridasLivresVazio');
+            if (!tbody || !vazio) return;
+
+            tbody.innerHTML = '';
+            if (corridasLivres.length === 0) {
+                vazio.classList.remove('hidden');
+                return;
+            }
+            vazio.classList.add('hidden');
+
+            const ordenadas = [...corridasLivres].sort((a, b) => String(b.data).localeCompare(String(a.data)));
+            ordenadas.forEach(c => {
+                const paceStr = c.km > 0 ? `${formatarPace(c.totalSegundos / c.km)} min/km` : '--:--';
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3 px-5 font-semibold text-slate-700 whitespace-nowrap">${formatarDataBR(c.data)}</td>
+                    <td class="py-3 px-4 text-center font-bold text-sky-700">${Number(c.km).toFixed(2).replace('.', ',')} km</td>
+                    <td class="py-3 px-4 text-center text-slate-700 font-medium">${formatarTempoCorrida(c.totalSegundos)}</td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                            ${paceStr}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        <button type="button" onclick="removerCorridaLivre(${c.id})"
+                            class="text-xs font-bold text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg px-2.5 py-1 transition-colors cursor-pointer">
+                            Excluir
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function removerCorridaLivre(id) {
+            corridasLivres = corridasLivres.filter(c => c.id !== id);
+            salvarCorridasLivres();
+            atualizarTreinosCorridaLivre();
+        }
+
+        function atualizarGraficosCorridaLivre() {
+            const nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            const anoAtual = new Date().getFullYear();
+            const qtdPorMes = new Array(12).fill(0);
+            const kmPorMes = new Array(12).fill(0);
+
+            corridasLivres.forEach(c => {
+                const partes = String(c.data).split('-');
+                if (partes.length === 3) {
+                    const mesIdx = Number(partes[1]) - 1;
+                    if (mesIdx >= 0 && mesIdx < 12) {
+                        qtdPorMes[mesIdx] += 1;
+                        kmPorMes[mesIdx] += Number(c.km) || 0;
+                    }
+                }
+            });
+
+            const maxQtd = Math.max(...qtdPorMes);
+            const elDestQtd = document.getElementById('corridaMesDestaqueQtd');
+            if (elDestQtd) {
+                if (maxQtd > 0) {
+                    const idxMax = qtdPorMes.indexOf(maxQtd);
+                    elDestQtd.textContent = `Destaque: ${nomesMeses[idxMax]} (${maxQtd} ${maxQtd === 1 ? 'corrida' : 'corridas'})`;
+                } else {
+                    elDestQtd.textContent = 'Sem registros';
+                }
+            }
+
+            const maxKm = Math.max(...kmPorMes);
+            const elDestKm = document.getElementById('corridaMesDestaqueKm');
+            if (elDestKm) {
+                if (maxKm > 0) {
+                    const idxMaxKm = kmPorMes.indexOf(maxKm);
+                    elDestKm.textContent = `Destaque: ${nomesMeses[idxMaxKm]} (${maxKm.toFixed(1).replace('.', ',')} km)`;
+                } else {
+                    elDestKm.textContent = 'Sem registros';
+                }
+            }
+
+            // Gráfico 1: Quantidade de Corridas por Mês
+            const c1 = document.getElementById('chartCorridasQtdMensal');
+            if (c1) {
+                const coresQtd = qtdPorMes.map(v => v === maxQtd && maxQtd > 0 ? '#0d9488' : '#99f6e4');
+                if (chartCorridasQtdMensal) {
+                    chartCorridasQtdMensal.data.datasets[0].data = qtdPorMes;
+                    chartCorridasQtdMensal.data.datasets[0].backgroundColor = coresQtd;
+                    chartCorridasQtdMensal.update();
+                } else {
+                    chartCorridasQtdMensal = new Chart(c1.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: nomesMeses,
+                            datasets: [{
+                                label: `Corridas (${anoAtual})`,
+                                data: qtdPorMes,
+                                backgroundColor: coresQtd,
+                                hoverBackgroundColor: '#0f766e',
+                                borderRadius: 8,
+                                maxBarThickness: 40
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: ctx => `${ctx.raw} ${ctx.raw === 1 ? 'corrida' : 'corridas'}`
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: { beginAtZero: true, suggestedMax: 5, ticks: { stepSize: 1, color: '#64748b' }, grid: { color: '#f1f5f9' } },
+                                x: { ticks: { color: '#475569', font: { weight: '600' } }, grid: { display: false } }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Gráfico 2: Quilômetros por Mês
+            const c2 = document.getElementById('chartCorridasKmMensal');
+            if (c2) {
+                const coresKm = kmPorMes.map(v => v === maxKm && maxKm > 0 ? '#0284c7' : '#bae6fd');
+                const dadosKm = kmPorMes.map(v => Number(v.toFixed(2)));
+                if (chartCorridasKmMensal) {
+                    chartCorridasKmMensal.data.datasets[0].data = dadosKm;
+                    chartCorridasKmMensal.data.datasets[0].backgroundColor = coresKm;
+                    chartCorridasKmMensal.update();
+                } else {
+                    chartCorridasKmMensal = new Chart(c2.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: nomesMeses,
+                            datasets: [{
+                                label: `Quilômetros (${anoAtual})`,
+                                data: dadosKm,
+                                backgroundColor: coresKm,
+                                hoverBackgroundColor: '#0369a1',
+                                borderRadius: 8,
+                                maxBarThickness: 40
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: ctx => `${Number(ctx.raw).toFixed(1).replace('.', ',')} km`
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: { beginAtZero: true, suggestedMax: 10, ticks: { color: '#64748b' }, grid: { color: '#f1f5f9' } },
+                                x: { ticks: { color: '#475569', font: { weight: '600' } }, grid: { display: false } }
+                            }
+                        }
+                    });
+                }
+            }
+        }
+
+        // ============================================================
+        // ABA 3: TREINOS DE ACADEMIA (PPL)
+        // ============================================================
+        function atualizarKPIsAcademia() {
+            const totalEx = treinosAcademia.length;
+            const seriesPlan = totalEx * 3;
+            const somaGeralReps = treinosAcademia.reduce((acc, e) => acc + (Number(e.rep1) || 0) + (Number(e.rep2) || 0) + (Number(e.rep3) || 0), 0);
+            const concluidos = treinosAcademia.filter(e => e.concluido).length;
+
+            document.getElementById('pplTotalExercicios').textContent = totalEx;
+            document.getElementById('pplSeriesPlanejadas').textContent = seriesPlan;
+            document.getElementById('pplSomaReps').textContent = somaGeralReps;
+            document.getElementById('pplConcluidos').textContent = concluidos;
+        }
+
+        // Helper para gerar opções de dropdown de Peso (Pinos ou Kg)
+        function gerarOpcoesPeso(pesoAtual) {
+            const valorStr = String(pesoAtual || '').trim();
+            const lower = valorStr.toLowerCase();
+
+            // Se for em Pinos: 1 Pino até 15 Pinos com incrementos de 0,5
+            if (lower.includes('pino')) {
+                const opcoes = [];
+                for (let i = 1; i <= 15; i += 0.5) {
+                    if (i === 1) {
+                        opcoes.push('1 Pino');
+                    } else {
+                        const labelNum = Number.isInteger(i) ? String(i) : String(i).replace('.', ',');
+                        opcoes.push(`${labelNum} Pinos`);
+                    }
+                }
+                if (valorStr && !opcoes.some(op => op.toLowerCase() === lower)) {
+                    opcoes.push(valorStr);
+                }
+                return opcoes.map(op => {
+                    const selected = op.toLowerCase() === lower ? 'selected' : '';
+                    return `<option value="${op}" ${selected}>${op}</option>`;
+                }).join('');
+            }
+
+            // Se for em Kg: 10 Kg até 300 Kg (passo de 1 Kg)
+            if (lower.includes('kg')) {
+                const opcoes = [];
+                for (let i = 10; i <= 300; i++) {
+                    opcoes.push(`${i} Kg`);
+                }
+                if (valorStr && !opcoes.some(op => op.toLowerCase() === lower)) {
+                    opcoes.push(valorStr);
+                }
+                return opcoes.map(op => {
+                    const selected = op.toLowerCase() === lower ? 'selected' : '';
+                    return `<option value="${op}" ${selected}>${op}</option>`;
+                }).join('');
+            }
+
+            // Fallback caso algum outro formato exista
+            return `<option value="${valorStr.replace(/"/g, '&quot;')}" selected>${valorStr}</option>`;
+        }
+
+        // Helper para gerar opções de dropdown de Repetições (5 a 20)
+        function gerarOpcoesReps(repAtual) {
+            const valNum = Number(repAtual);
+            let html = '';
+            for (let i = 5; i <= 20; i++) {
+                html += `<option value="${i}" class="bg-white text-slate-900" ${valNum === i ? 'selected' : ''}>${i}</option>`;
+            }
+            return html;
+        }
+
+        // Helper para retornar as classes de cor conforme o número de repetições
+        function obterClasseCorRep(repAtual) {
+            const val = Number(repAtual);
+            if (val <= 7) {
+                return 'bg-red-100 text-red-800 border-red-300';
+            }
+            if (val === 8) {
+                return 'bg-orange-100 text-orange-800 border-orange-300';
+            }
+            if (val === 9) {
+                return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+            }
+            if (val === 10) {
+                return 'bg-emerald-700 text-white border-emerald-800';
+            }
+            return 'bg-sky-100 text-sky-800 border-sky-300';
+        }
+
+        function renderizarAcademia() {
+            const tbody = document.getElementById('tabelaAcademia');
+            const filtrados = divisaoAtivaPPL === 'Todos'
+                ? treinosAcademia
+                : treinosAcademia.filter(e => e.divisao === divisaoAtivaPPL);
+
+            tbody.innerHTML = '';
+            let somaFiltro = 0;
+
+            filtrados.forEach(e => {
+                const totalReps = (Number(e.rep1) || 0) + (Number(e.rep2) || 0) + (Number(e.rep3) || 0);
+                somaFiltro += totalReps;
+                const badgeClass = BADGE_DIVISAO[e.divisao] || 'bg-slate-100 text-slate-700 border-slate-200';
+                const corRep1 = obterClasseCorRep(e.rep1);
+                const corRep2 = obterClasseCorRep(e.rep2);
+                const corRep3 = obterClasseCorRep(e.rep3);
+
+                const tr = document.createElement('tr');
+                tr.className = e.concluido ? 'bg-emerald-50/40 hover:bg-emerald-50/70 transition-colors' : 'hover:bg-slate-50 transition-colors';
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 text-center">
+                        <input type="checkbox" ${e.concluido ? 'checked' : ''}
+                            onchange="atualizarExercicio(${e.id}, 'concluido', this.checked)"
+                            class="w-5 h-5 rounded-md border-slate-300 accent-teal-600 cursor-pointer">
+                    </td>
+                    <td class="py-3 px-3">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass} whitespace-nowrap">
+                            ${e.divisao}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 font-semibold ${e.concluido ? 'line-through text-slate-400' : 'text-slate-800'}">
+                        ${e.exercicio}
+                    </td>
+                    <td class="py-3 px-3 text-center text-slate-600 font-medium whitespace-nowrap">${e.serie}</td>
+                    <td class="py-3 px-3">
+                        <select onchange="atualizarExercicio(${e.id}, 'peso', this.value)"
+                            class="w-full text-center text-sm font-medium px-2 py-1.5 rounded-lg border border-slate-200 bg-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            ${gerarOpcoesPeso(e.peso)}
+                        </select>
+                    </td>
+                    <td class="py-3 px-2">
+                        <select id="rep-${e.id}-rep1" onchange="atualizarExercicio(${e.id}, 'rep1', this.value)"
+                            class="w-full text-center text-sm font-bold px-1.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors ${corRep1}">
+                            ${gerarOpcoesReps(e.rep1)}
+                        </select>
+                    </td>
+                    <td class="py-3 px-2">
+                        <select id="rep-${e.id}-rep2" onchange="atualizarExercicio(${e.id}, 'rep2', this.value)"
+                            class="w-full text-center text-sm font-bold px-1.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors ${corRep2}">
+                            ${gerarOpcoesReps(e.rep2)}
+                        </select>
+                    </td>
+                    <td class="py-3 px-2">
+                        <select id="rep-${e.id}-rep3" onchange="atualizarExercicio(${e.id}, 'rep3', this.value)"
+                            class="w-full text-center text-sm font-bold px-1.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors ${corRep3}">
+                            ${gerarOpcoesReps(e.rep3)}
+                        </select>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        <span id="total-reps-${e.id}" class="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-slate-100 text-slate-800 font-extrabold text-sm">
+                            ${totalReps}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('pplTotalRepsFiltro').textContent = somaFiltro;
+        }
+
+        function atualizarExercicio(id, campo, valor) {
+            const idx = treinosAcademia.findIndex(e => e.id === id);
+            if (idx === -1) return;
+
+            if (campo === 'rep1' || campo === 'rep2' || campo === 'rep3') {
+                treinosAcademia[idx][campo] = valor === '' ? 0 : Number(valor);
+            } else {
+                treinosAcademia[idx][campo] = valor;
+            }
+
+            salvarAcademia();
+            atualizarKPIsAcademia();
+
+            if (campo === 'concluido') {
+                renderizarAcademia();
+            } else {
+                // Atualiza a cor do dropdown de repetição imediatamente
+                if (campo === 'rep1' || campo === 'rep2' || campo === 'rep3') {
+                    const elSelect = document.getElementById(`rep-${id}-${campo}`);
+                    if (elSelect) {
+                        elSelect.className = `w-full text-center text-sm font-bold px-1.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors ${obterClasseCorRep(treinosAcademia[idx][campo])}`;
+                    }
+                }
+
+                // Atualiza apenas o total da linha e o rodapé sem perder o foco do input
+                const item = treinosAcademia[idx];
+                const elTotal = document.getElementById(`total-reps-${id}`);
+                if (elTotal) {
+                    elTotal.textContent = (Number(item.rep1) || 0) + (Number(item.rep2) || 0) + (Number(item.rep3) || 0);
+                }
+                const filtrados = divisaoAtivaPPL === 'Todos'
+                    ? treinosAcademia
+                    : treinosAcademia.filter(e => e.divisao === divisaoAtivaPPL);
+                const somaFiltro = filtrados.reduce((acc, e) => acc + (Number(e.rep1) || 0) + (Number(e.rep2) || 0) + (Number(e.rep3) || 0), 0);
+                document.getElementById('pplTotalRepsFiltro').textContent = somaFiltro;
+            }
+        }
+
+        // ============================================================
+        // CHECK-IN DE PRESENÇA & GRÁFICO MENSAL DA ACADEMIA
+        // ============================================================
+        function obterDataHojeISO() {
+            const hoje = new Date();
+            const y = hoje.getFullYear();
+            const m = String(hoje.getMonth() + 1).padStart(2, '0');
+            const d = String(hoje.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatarDataBR(iso) {
+            const partes = String(iso).split('-');
+            if (partes.length !== 3) return iso;
+            return `${partes[2]}/${partes[1]}/${partes[0]}`;
+        }
+
+        function atualizarCheckinAcademia() {
+            const hojeISO = obterDataHojeISO();
+            const mesAtualPrefixo = hojeISO.slice(0, 7);
+            const jaFezHoje = checkinsAcademia.includes(hojeISO);
+            const diasMesAtual = checkinsAcademia.filter(d => d.startsWith(mesAtualPrefixo)).length;
+
+            document.getElementById('pplTotalDiasCheckin').textContent = checkinsAcademia.length;
+            document.getElementById('pplDiasMesAtual').textContent = diasMesAtual;
+
+            const btnHoje = document.getElementById('btnCheckinHoje');
+            const btnHojeTexto = document.getElementById('btnCheckinHojeTexto');
+            if (jaFezHoje) {
+                btnHoje.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 shadow-sm transition-colors cursor-pointer';
+                btnHojeTexto.textContent = 'Check-in de Hoje Feito ✓';
+            } else {
+                btnHoje.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-colors cursor-pointer';
+                btnHojeTexto.textContent = 'Fazer Check-in Hoje';
+            }
+
+            const btnDesfazer = document.getElementById('btnDesfazerCheckin');
+            if (checkinsAcademia.length > 0) {
+                btnDesfazer.classList.remove('hidden');
+            } else {
+                btnDesfazer.classList.add('hidden');
+            }
+
+            const listaEl = document.getElementById('listaUltimosCheckins');
+            if (checkinsAcademia.length === 0) {
+                listaEl.innerHTML = '<span class="italic text-slate-400">Nenhum check-in registrado ainda. Clique em "Fazer Check-in Hoje" para começar!</span>';
+            } else {
+                const ultimos = [...checkinsAcademia].sort().reverse().slice(0, 8);
+                listaEl.innerHTML = '<span class="font-semibold text-slate-600 mr-1">Últimos dias:</span>' + ultimos.map(d =>
+                    `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 font-semibold">${formatarDataBR(d)}</span>`
+                ).join('');
+            }
+
+            atualizarGraficoFrequenciaMensal();
+        }
+
+        function atualizarGraficoFrequenciaMensal() {
+            const nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            const anoAtual = new Date().getFullYear();
+            const contagemPorMes = new Array(12).fill(0);
+
+            checkinsAcademia.forEach(dataISO => {
+                const partes = String(dataISO).split('-');
+                if (partes.length === 3) {
+                    const mesIdx = Number(partes[1]) - 1;
+                    if (mesIdx >= 0 && mesIdx < 12) {
+                        contagemPorMes[mesIdx] += 1;
+                    }
+                }
+            });
+
+            const maxDias = Math.max(...contagemPorMes);
+            const elDestaque = document.getElementById('pplMesDestaque');
+            if (maxDias > 0) {
+                const idxMax = contagemPorMes.indexOf(maxDias);
+                elDestaque.textContent = `Mês destaque: ${nomesMeses[idxMax]} (${maxDias} ${maxDias === 1 ? 'dia' : 'dias'})`;
+            } else {
+                elDestaque.textContent = 'Sem check-ins ainda';
+            }
+
+            const coresBarras = contagemPorMes.map(v => v === maxDias && maxDias > 0 ? '#0d9488' : '#99f6e4');
+            const canvas = document.getElementById('chartFrequenciaMensal');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            if (chartFrequenciaMensal) {
+                chartFrequenciaMensal.data.datasets[0].data = contagemPorMes;
+                chartFrequenciaMensal.data.datasets[0].backgroundColor = coresBarras;
+                chartFrequenciaMensal.update();
+            } else {
+                chartFrequenciaMensal = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: nomesMeses,
+                        datasets: [{
+                            label: `Dias treinados (${anoAtual})`,
+                            data: contagemPorMes,
+                            backgroundColor: coresBarras,
+                            hoverBackgroundColor: '#0f766e',
+                            borderRadius: 8,
+                            maxBarThickness: 42
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: ctx => `${ctx.raw} ${ctx.raw === 1 ? 'dia' : 'dias'} na academia`
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                suggestedMax: 5,
+                                ticks: { stepSize: 1, color: '#64748b' },
+                                grid: { color: '#f1f5f9' }
+                            },
+                            x: {
+                                ticks: { color: '#475569', font: { weight: '600' } },
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // ============================================================
+        // CONTROLE DE ABAS, FILTROS E MODAIS
+        // ============================================================
+        function configurarEventos() {
+            // Navegação de abas
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-tab');
+
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+                    document.getElementById(target).classList.remove('hidden');
+
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.className = 'tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all cursor-pointer text-slate-600 hover:bg-slate-100';
+                    });
+                    btn.className = 'tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all cursor-pointer bg-slate-900 text-white shadow-sm';
+
+                    // Redimensionar gráficos quando voltar para aba Dashboard
+                    if (target === 'tab-dashboard') {
+                        atualizarGraficos();
+                    }
+                    if (target === 'tab-corrida') {
+                        atualizarGraficosCorridaLivre();
+                    }
+                    if (target === 'tab-academia') {
+                        atualizarGraficoFrequenciaMensal();
+                    }
+                });
+            });
+
+            // Eventos da aba Treinos de Corrida (Registro Livre)
+            const inputCorridaData = document.getElementById('inputCorridaData');
+            if (inputCorridaData) {
+                inputCorridaData.value = obterDataHojeISO();
+            }
+            ['inputCorridaKm', 'inputCorridaMin', 'inputCorridaSeg'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', atualizarPreviewPace);
+            });
+
+            const formNovaCorrida = document.getElementById('formNovaCorrida');
+            if (formNovaCorrida) {
+                formNovaCorrida.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const data = document.getElementById('inputCorridaData').value || obterDataHojeISO();
+                    const km = parseFloat(String(document.getElementById('inputCorridaKm').value).replace(',', '.'));
+                    const min = parseInt(document.getElementById('inputCorridaMin').value, 10) || 0;
+                    const seg = parseInt(document.getElementById('inputCorridaSeg').value, 10) || 0;
+                    const totalSegundos = (min * 60) + seg;
+
+                    if (!(km > 0) || !(totalSegundos > 0)) return;
+
+                    corridasLivres.push({
+                        id: Date.now(),
+                        data,
+                        km,
+                        totalSegundos
+                    });
+                    salvarCorridasLivres();
+                    atualizarTreinosCorridaLivre();
+
+                    document.getElementById('inputCorridaKm').value = '';
+                    document.getElementById('inputCorridaMin').value = '';
+                    document.getElementById('inputCorridaSeg').value = '0';
+                    atualizarPreviewPace();
+                });
+            }
+
+            // Eventos de Check-in da Academia
+            const inputDataCheckin = document.getElementById('inputDataCheckin');
+            if (inputDataCheckin) {
+                inputDataCheckin.value = obterDataHojeISO();
+            }
+
+            document.getElementById('btnCheckinHoje').addEventListener('click', () => {
+                const hojeISO = obterDataHojeISO();
+                const idx = checkinsAcademia.indexOf(hojeISO);
+                if (idx === -1) {
+                    checkinsAcademia.push(hojeISO);
+                    checkinsAcademia.sort();
+                } else {
+                    checkinsAcademia.splice(idx, 1);
+                }
+                salvarCheckinsAcademia();
+                atualizarCheckinAcademia();
+            });
+
+            document.getElementById('btnAdicionarDataCheckin').addEventListener('click', () => {
+                const dataVal = document.getElementById('inputDataCheckin').value;
+                if (!dataVal) return;
+                if (!checkinsAcademia.includes(dataVal)) {
+                    checkinsAcademia.push(dataVal);
+                    checkinsAcademia.sort();
+                    salvarCheckinsAcademia();
+                    atualizarCheckinAcademia();
+                }
+            });
+
+            document.getElementById('btnDesfazerCheckin').addEventListener('click', () => {
+                if (checkinsAcademia.length === 0) return;
+                checkinsAcademia.pop();
+                salvarCheckinsAcademia();
+                atualizarCheckinAcademia();
+            });
+
+            // Filtros do calendário de corrida
+            document.getElementById('filtroSemana').addEventListener('change', renderizarCalendario);
+            document.getElementById('filtroStatus').addEventListener('change', renderizarCalendario);
+
+            // Filtros de divisão da academia PPL
+            document.querySelectorAll('.ppl-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    divisaoAtivaPPL = btn.getAttribute('data-divisao');
+                    document.querySelectorAll('.ppl-filter-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-900'));
+                    btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900');
+                    renderizarAcademia();
+                });
+            });
+
+            // Resetar check-in da academia (somente os checkboxes da divisão atual ou todos)
+            document.getElementById('btnResetCheckinPPL').addEventListener('click', () => {
+                treinosAcademia.forEach(e => {
+                    if (divisaoAtivaPPL === 'Todos' || e.divisao === divisaoAtivaPPL) {
+                        e.concluido = false;
+                    }
+                });
+                salvarAcademia();
+                atualizarKPIsAcademia();
+                renderizarAcademia();
+            });
+
+            // Modal de Reset Geral
+            const modalReset = document.getElementById('modalReset');
+            document.getElementById('btnResetGeral').addEventListener('click', () => {
+                modalReset.classList.remove('hidden');
+                modalReset.classList.add('flex');
+            });
+            document.getElementById('btnCancelarReset').addEventListener('click', () => {
+                modalReset.classList.add('hidden');
+                modalReset.classList.remove('flex');
+            });
+            document.getElementById('btnConfirmarReset').addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEY_CORRIDA);
+                localStorage.removeItem(STORAGE_KEY_CORRIDAS_LIVRES);
+                localStorage.removeItem(STORAGE_KEY_ACADEMIA);
+                localStorage.removeItem(STORAGE_KEY_CHECKINS_ACADEMIA);
+                if (cloudApi.ready) cloudApi.clearAll();
+                carregarDados();
+                atualizarDashboardCorrida();
+                renderizarCalendario();
+                atualizarTreinosCorridaLivre();
+                atualizarKPIsAcademia();
+                renderizarAcademia();
+                atualizarCheckinAcademia();
+                modalReset.classList.add('hidden');
+                modalReset.classList.remove('flex');
+            });
+        }
+
+        // Inicialização
+        window.onload = function() {
+            carregarDados();
+            configurarEventos();
+            atualizarDashboardCorrida();
+            renderizarCalendario();
+            atualizarTreinosCorridaLivre();
+            atualizarKPIsAcademia();
+            renderizarAcademia();
+            atualizarCheckinAcademia();
+        };
+    </script>
+
+    <!-- Sincronização em Nuvem (Firebase Auth + Firestore) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const badge = document.getElementById('cloudStatusBadge');
+        function setStatus(texto, corDot, classes) {
+            if (!badge) return;
+            badge.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${classes}`;
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full ${corDot}"></span>${texto}`;
+        }
+
+        async function iniciarNuvem() {
+            try {
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'acompanhamento-exercicios';
+                const firebaseConfig = typeof __firebase_config !== 'undefined'
+                    ? JSON.parse(__firebase_config)
+                    : {
+                        apiKey: "AIzaSyA9yrhaEKzdeAK6fhaD87HJPjKSUYc1rrQ",
+                        authDomain: "acompanhamento-exercicios.firebaseapp.com",
+                        projectId: "acompanhamento-exercicios",
+                        storageBucket: "acompanhamento-exercicios.firebasestorage.app",
+                        messagingSenderId: "158569333654",
+                        appId: "1:158569333654:web:61047175fe4b86618a93b7"
+                    };
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                const user = auth.currentUser;
+                if (!user) return;
+                const userId = user.uid;
+                const colRef = collection(db, 'artifacts', appId, 'users', userId, 'treino_dados');
+
+                window.cloudApi = cloudApi;
+                cloudApi.ready = true;
+                cloudApi.saveDoc = async (docId, payload) => {
+                    try {
+                        setStatus('Salvando...', 'bg-amber-400 animate-pulse', 'bg-amber-50 text-amber-700 border-amber-200');
+                        await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'treino_dados', docId), {
+                            ...payload,
+                            updatedAt: Date.now()
+                        });
+                        setStatus('Salvo na nuvem', 'bg-emerald-500', 'bg-emerald-50 text-emerald-700 border-emerald-200');
+                    } catch (err) {
+                        console.error('Erro ao salvar na nuvem:', err);
+                        setStatus('Erro ao sincronizar', 'bg-rose-500', 'bg-rose-50 text-rose-700 border-rose-200');
+                    }
+                };
+                cloudApi.clearAll = async () => {
+                    await Promise.all([
+                        cloudApi.saveDoc('corrida_plano', { dados: {} }),
+                        cloudApi.saveDoc('academia_ppl', { dados: {} }),
+                        cloudApi.saveDoc('academia_checkins', { datas: [] }),
+                        cloudApi.saveDoc('corridas_livres', { lista: [] })
+                    ]);
+                };
+
+                onSnapshot(colRef, (snapshot) => {
+                    snapshot.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        if (docSnap.id === 'corrida_plano' && data.dados) {
+                            const salvo = data.dados;
+                            treinosCorrida = CORRIDA_INICIAL.map(item => {
+                                const extra = salvo[item.id] || {};
+                                return {
+                                    ...item,
+                                    status: extra.status || 'Pendente',
+                                    distanciaReal: extra.distanciaReal ?? '',
+                                    tempoReal: extra.tempoReal ?? '',
+                                    rpe: extra.rpe ?? '',
+                                    observacoes: extra.observacoes ?? ''
+                                };
+                            });
+                            atualizarDashboardCorrida();
+                            renderizarCalendario();
+                        }
+                        if (docSnap.id === 'academia_ppl' && data.dados) {
+                            const salvoPPL = data.dados;
+                            treinosAcademia = ACADEMIA_INICIAL.map(item => {
+                                const extra = salvoPPL[item.id] || {};
+                                return {
+                                    ...item,
+                                    concluido: Boolean(extra.concluido),
+                                    peso: extra.peso ?? item.peso,
+                                    rep1: extra.rep1 !== undefined ? Number(extra.rep1) : item.rep1,
+                                    rep2: extra.rep2 !== undefined ? Number(extra.rep2) : item.rep2,
+                                    rep3: extra.rep3 !== undefined ? Number(extra.rep3) : item.rep3
+                                };
+                            });
+                            atualizarKPIsAcademia();
+                            renderizarAcademia();
+                        }
+                        if (docSnap.id === 'academia_checkins' && Array.isArray(data.datas)) {
+                            checkinsAcademia = data.datas.filter(d => typeof d === 'string').sort();
+                            atualizarCheckinAcademia();
+                        }
+                        if (docSnap.id === 'corridas_livres' && Array.isArray(data.lista)) {
+                            corridasLivres = data.lista;
+                            atualizarTreinosCorridaLivre();
+                        }
+                    });
+                    setStatus('Salvo na nuvem', 'bg-emerald-500', 'bg-emerald-50 text-emerald-700 border-emerald-200');
+                }, (error) => {
+                    console.error('Erro na sincronização em nuvem:', error);
+                    setStatus('Offline (local)', 'bg-slate-400', 'bg-slate-100 text-slate-600 border-slate-200');
+                });
+            } catch (err) {
+                console.error('Falha ao iniciar nuvem:', err);
+                setStatus('Offline (local)', 'bg-slate-400', 'bg-slate-100 text-slate-600 border-slate-200');
+            }
+        }
+
+        iniciarNuvem();
+    </script>
+</body>
+</html>
